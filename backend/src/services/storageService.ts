@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { v2 as cloudinary } from 'cloudinary';
 import multer from 'multer';
@@ -9,10 +10,19 @@ import { AppError } from '../middleware/errorHandler';
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
-export const uploadDir = path.resolve(process.cwd(), 'uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+function resolveUploadDir(): string {
+  // Serverless environments (e.g. Vercel) mount the project directory read-only;
+  // fall back to the OS temp directory when VERCEL=1 so startup does not throw EROFS.
+  const preferred = process.env.VERCEL
+    ? path.join(os.tmpdir(), 'secondstitch-uploads')
+    : path.resolve(process.cwd(), 'uploads');
+  if (!fs.existsSync(preferred)) {
+    fs.mkdirSync(preferred, { recursive: true });
+  }
+  return preferred;
 }
+
+export const uploadDir = resolveUploadDir();
 
 if (env.cloudinary.isConfigured) {
   cloudinary.config({
