@@ -1,4 +1,4 @@
-import { createApp } from './app';
+import { createApp } from './createApp';
 import { connectDatabase } from './config/database';
 import { env } from './config/env';
 import { ensureSeedData } from './utils/seedData';

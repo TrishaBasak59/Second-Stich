@@ -1,5 +1,5 @@
 import express, { NextFunction, Request, Response } from 'express';
-import { createApp } from './app';
+import { createApp } from './createApp';
 import { connectDatabase } from './config/database';
 import { ensureSeedData } from './utils/seedData';
 

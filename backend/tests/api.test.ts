@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createApp } from '../src/app';
+import { createApp } from '../src/createApp';
 import { ensureSeedData } from '../src/utils/seedData';
 
 const TEST_DB_URI = 'mongodb://127.0.0.1:27017/secondstitch_test';
